@@ -119,7 +119,7 @@ export default function SizeSelector({ priceId, sizes, orderNote, productName, p
 
       {showPreSaleNote && (
         <p className="font-body font-light text-[8px] tracking-[0.4em] text-white/40 uppercase text-center -mt-3">
-          10.15 — ONLINE ORDER
+          12.7–12.13 — ONE WEEK ONLY
         </p>
       )}
 
