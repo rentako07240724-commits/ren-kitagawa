@@ -126,7 +126,7 @@ export default async function ProductPage({
               </table>
             </div>
           )}
-          <SizeSelector priceId={product.priceId} sizes={product.sizes} orderNote={product.orderNote} productName={product.name} productPrice={product.price} saleWindowStart={product.saleWindowStart} saleWindowEnd={product.saleWindowEnd} />
+          <SizeSelector priceId={product.priceId} sizes={product.sizes} orderNote={product.orderNote} productName={product.name} productPrice={product.price} saleWindowStart={product.saleWindowStart} saleWindowEnd={product.saleWindowEnd} stock={product.stock} slug={slug} />
         </div>
       </div>
 
@@ -195,7 +195,7 @@ export default async function ProductPage({
             </div>
           )}
 
-          <SizeSelector priceId={product.priceId} sizes={product.sizes} orderNote={product.orderNote} productName={product.name} productPrice={product.price} saleWindowStart={product.saleWindowStart} saleWindowEnd={product.saleWindowEnd} />
+          <SizeSelector priceId={product.priceId} sizes={product.sizes} orderNote={product.orderNote} productName={product.name} productPrice={product.price} saleWindowStart={product.saleWindowStart} saleWindowEnd={product.saleWindowEnd} stock={product.stock} slug={slug} />
         </div>
       </div>
 
