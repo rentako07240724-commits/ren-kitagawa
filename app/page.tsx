@@ -213,7 +213,7 @@ export default function Home() {
             </div>
             <div className="flex flex-col gap-1.5">
               <p className="font-body font-light text-[11px] tracking-[0.35em] text-white/60 uppercase">
-                10.15 — One Day Only
+                12.7–12.13 — One Week Only
               </p>
               <p className="font-body font-light text-[11px] tracking-[0.35em] text-white/60 uppercase">
                 Online Order
