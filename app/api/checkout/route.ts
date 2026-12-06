@@ -13,6 +13,10 @@ export async function POST(req: NextRequest) {
   try {
     const { priceId, size, product, amount, slug } = await req.json();
 
+    const proto = req.headers.get("x-forwarded-proto") ?? "https";
+    const host  = req.headers.get("host") ?? "ren-kitagawa.vercel.app";
+    const base  = `${proto}://${host}`;
+
     // 在庫チェック（stock フィールドがある商品のみ）
     if (slug) {
       const { getProduct } = await import("@/lib/products");
@@ -26,10 +30,6 @@ export async function POST(req: NextRequest) {
         }
       }
     }
-
-    const proto = req.headers.get("x-forwarded-proto") ?? "https";
-    const host  = req.headers.get("host") ?? "ren-kitagawa.vercel.app";
-    const base  = `${proto}://${host}`;
 
     // 銀行振込(customer_balance)に必要なカスタマーを事前作成
     const customerRes = await fetch("https://api.stripe.com/v1/customers", {
