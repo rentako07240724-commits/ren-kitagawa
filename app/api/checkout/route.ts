@@ -11,7 +11,21 @@ export async function POST(req: NextRequest) {
   }
 
   try {
-    const { priceId, size, product, amount } = await req.json();
+    const { priceId, size, product, amount, slug } = await req.json();
+
+    // 在庫チェック（stock フィールドがある商品のみ）
+    if (slug) {
+      const { getProduct } = await import("@/lib/products");
+      const productData = getProduct(slug);
+      if (productData?.stock !== undefined) {
+        const stockUrl = new URL("/api/stock/" + slug, `${proto}://${host}`);
+        const stockRes = await fetch(stockUrl.toString());
+        const stockData = await stockRes.json() as { soldOut: boolean };
+        if (stockData.soldOut) {
+          return NextResponse.json({ error: "SOLD_OUT" }, { status: 409 });
+        }
+      }
+    }
 
     const proto = req.headers.get("x-forwarded-proto") ?? "https";
     const host  = req.headers.get("host") ?? "ren-kitagawa.vercel.app";
