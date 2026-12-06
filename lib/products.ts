@@ -18,6 +18,7 @@ export type Product = {
   orderNote?: string;      // ORDERボタン上の注意書き（省略時はデフォルト文言）
   saleWindowStart?: string; // ISO UTC — この日時から注文可能
   saleWindowEnd?: string;   // ISO UTC — この日時以降は注文不可
+  stock?: number;           // 在庫数（省略時は無制限）
 };
 
 export const products: Product[] = [
@@ -79,6 +80,48 @@ export const products: Product[] = [
       { label: "肩幅",  labelEn: "Shoulder Width",  value: "46cm" },
       { label: "袖丈",  labelEn: "Sleeve Length",   value: "63cm" },
     ],
+  },
+  {
+    slug: "grey-coated-frame-denim",
+    name: "Grey Coated Frame Denim",
+    price: 35000,
+    priceId: "grey-coated-frame-denim",
+    stock: 1,
+    descriptionJa:
+      "FRAME JEANSをベースに、デザイナー自身が一点ずつ手作業でコーティングを施した特別な一本。グレーのデニムにコーティングを重ねることで、濃淡のあるヴィンテージライクな表情と、独特の光沢を生み出しています。ワイドシルエットと立体的なダブルニーの構造に、コーティングならではの質感を掛け合わせた一点ものです。",
+    descriptionEn:
+      "A one-of-a-kind piece from the FRAME JEANS base, hand-coated one by one by the designer. Layering coating over grey denim creates a vintage-like expression with depth and contrast, along with a distinctive sheen. The wide silhouette and sculptural double-knee construction are combined with the unique texture that only hand-coating can achieve.",
+    sizes: ["2"],
+    sizeGuide: [
+      { label: "ウエスト", labelEn: "Waist",        value: "85cm"  },
+      { label: "股上",     labelEn: "Rise",         value: "33cm"  },
+      { label: "股下",     labelEn: "Inseam",       value: "77cm"  },
+      { label: "総丈",     labelEn: "Total Length", value: "113cm" },
+      { label: "渡り幅",   labelEn: "Thigh Width",  value: "36.5cm" },
+      { label: "裾幅",     labelEn: "Hem Width",    value: "57.5cm" },
+    ],
+    orderNote: "1点限定の一点ものです。",
+  },
+  {
+    slug: "indigo-coated-frame-denim",
+    name: "Indigo Coated Frame Denim",
+    price: 35000,
+    priceId: "indigo-coated-frame-denim",
+    stock: 1,
+    descriptionJa:
+      "FRAME JEANSをベースに、デザイナー自身が一点ずつ手作業でコーティングを施した特別な一本。未洗いのリジッドデニムを使用し、インディゴにブラックを重ねることで、深みのある独特な色合いと光沢に仕上げています。着用を重ねることで生地が身体に馴染み、経年変化による風合いの変化も楽しめる一本です。",
+    descriptionEn:
+      "A one-of-a-kind piece from the FRAME JEANS base, hand-coated one by one by the designer. Using unwashed rigid denim, indigo is layered with black to create a deep, distinctive colour and sheen. As the garment is worn, the fabric conforms to the body, and the ageing process brings its own evolving character over time.",
+    sizes: ["1"],
+    sizeGuide: [
+      { label: "ウエスト", labelEn: "Waist",        value: "80cm"  },
+      { label: "股上",     labelEn: "Rise",         value: "33cm"  },
+      { label: "股下",     labelEn: "Inseam",       value: "74cm"  },
+      { label: "総丈",     labelEn: "Total Length", value: "110cm" },
+      { label: "渡り幅",   labelEn: "Thigh Width",  value: "35.5cm" },
+      { label: "裾幅",     labelEn: "Hem Width",    value: "56cm"  },
+    ],
+    orderNote: "1点限定の一点ものです。",
   },
   {
     slug: "frame-jeans",
