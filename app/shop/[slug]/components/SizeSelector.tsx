@@ -12,9 +12,11 @@ type Props = {
   productPrice: number;
   saleWindowStart?: string;
   saleWindowEnd?: string;
+  stock?: number;
+  slug?: string;
 };
 
-export default function SizeSelector({ priceId, sizes, orderNote, productName, productPrice, saleWindowStart, saleWindowEnd }: Props) {
+export default function SizeSelector({ priceId, sizes, orderNote, productName, productPrice, saleWindowStart, saleWindowEnd, stock, slug }: Props) {
   const isOneSize = sizes.length === 1 && sizes[0] === "ONE SIZE";
 
   // ONE SIZE は自動選択
@@ -23,12 +25,29 @@ export default function SizeSelector({ priceId, sizes, orderNote, productName, p
   );
   const [loading, setLoading] = useState(false);
   const [now, setNow] = useState<Date | null>(null);
+  const [soldOut, setSoldOut] = useState(false);
+  const [stockChecked, setStockChecked] = useState(false);
 
   useEffect(() => {
     setNow(new Date());
   }, []);
 
-  // 販売ウィンドウチェック（JST基準で UTC文字列を比較）
+  // 在庫チェック（stock フィールドがある商品のみ）
+  useEffect(() => {
+    if (stock === undefined || !slug) {
+      setStockChecked(true);
+      return;
+    }
+    fetch(`/api/stock/${slug}`)
+      .then((r) => r.json())
+      .then((d: { soldOut: boolean }) => {
+        setSoldOut(d.soldOut);
+        setStockChecked(true);
+      })
+      .catch(() => setStockChecked(true));
+  }, [stock, slug]);
+
+  // 販売ウィンドウチェック
   let orderAllowed = true;
   let showPreSaleNote = false;
   if (saleWindowStart && saleWindowEnd && now) {
@@ -49,9 +68,14 @@ export default function SizeSelector({ priceId, sizes, orderNote, productName, p
       const res = await fetch("/api/checkout", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ priceId, size: selectedSize, product: productName, amount: productPrice }),
+        body: JSON.stringify({ priceId, size: selectedSize, product: productName, amount: productPrice, slug }),
       });
       const { url, error } = await res.json();
+      if (error === "SOLD_OUT") {
+        setSoldOut(true);
+        setLoading(false);
+        return;
+      }
       if (error) throw new Error(error);
       window.location.href = url;
     } catch (e) {
@@ -60,6 +84,33 @@ export default function SizeSelector({ priceId, sizes, orderNote, productName, p
       setLoading(false);
     }
   };
+
+  // SOLD OUT 表示
+  if (stock !== undefined && (!stockChecked || soldOut)) {
+    if (!stockChecked) {
+      return (
+        <div className="flex flex-col gap-7">
+          <div className="w-full py-4 text-center">
+            <span className="font-body font-light text-[8px] tracking-[0.5em] text-white/20 uppercase">
+              ...
+            </span>
+          </div>
+        </div>
+      );
+    }
+    if (soldOut) {
+      return (
+        <div className="flex flex-col gap-7">
+          <div className="w-full font-body font-light text-[8px] tracking-[0.5em] text-white/30 uppercase border-[0.5px] border-white/20 py-4 text-center">
+            SOLD OUT
+          </div>
+          <p className="font-body font-light text-[8px] tracking-[0.35em] text-white/30 leading-[2]">
+            この商品は完売しました。
+          </p>
+        </div>
+      );
+    }
+  }
 
   return (
     <div className="flex flex-col gap-7">
