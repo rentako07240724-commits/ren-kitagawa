@@ -89,10 +89,10 @@ export default function LoadingScreen() {
 
       <div className="relative flex flex-col items-center gap-8">
         {/* ロゴ：薄いロゴの上に、白いロゴが左から現れる */}
-        <div className="relative w-[clamp(140px,32vw,260px)]">
-          <Logo className="block w-full h-auto text-white/15" />
+        <div className="relative w-[clamp(84px,18vw,140px)]">
+          <Logo className="block w-full h-auto text-white/10" />
           <Logo
-            className="absolute inset-0 block w-full h-auto text-white"
+            className="absolute inset-0 block w-full h-auto text-white/80"
             style={{ clipPath: `inset(0 ${100 - progress}% 0 0)` }}
           />
         </div>
