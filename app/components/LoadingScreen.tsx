@@ -1,20 +1,30 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
 
-const CHARS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
-const BRAND = "REN KITAGAWA";
 const DURATION = 2000; // 読み込み演出の長さ（ms）
 
-function randomChar() {
-  return CHARS[Math.floor(Math.random() * CHARS.length)];
+// REN KITAGAWA ロゴ（RENKITAGAWAロゴのみ白.pdf から）
+function Logo({ className, style }: { className?: string; style?: CSSProperties }) {
+  return (
+    <svg
+      viewBox="59.6 67.6 30.3 11.3"
+      xmlns="http://www.w3.org/2000/svg"
+      fill="currentColor"
+      className={className}
+      style={style}
+      aria-hidden="true"
+    >
+    <path d="M 84.76 74.62 C 82.93 74.57 82.80 72.99 82.80 72.99 L 82.80 71.35 L 86.45 71.35 L 86.45 72.82 C 86.45 72.82 86.59 74.66 84.76 74.62 M 74.74 75.24 L 71.04 75.24 L 69.17 74.14 L 74.72 71.35 L 79.69 71.35 L 79.69 73.03 Z M 89.55 73.03 L 89.55 67.96 L 73.81 67.96 L 65.93 72.05 L 59.91 68.23 L 59.91 71.93 L 65.43 75.24 L 59.91 75.24 L 59.91 78.62 L 74.74 78.63 L 80.47 75.87 C 81.99 78.27 85 77.92 85 77.92 C 89.94 77.82 89.55 73.03 89.55 73.03 " />
+    <path fill="none" stroke="currentColor" strokeWidth={0.25} strokeMiterlimit={10} transform="matrix(0.99494, 0, 0, -0.99494, 84.763848, 74.624211)" d="M 0.00 -0.00 C -1.83 0.04 -1.97 1.64 -1.97 1.64 L -1.97 3.28 L 1.69 3.28 L 1.69 1.80 C 1.69 1.80 1.83 -0.04 0.00 -0.00 Z M -10.07 -0.62 L -13.78 -0.62 L -15.66 0.48 L -10.08 3.28 L -5.09 3.28 L -5.09 1.60 Z M 4.81 1.60 L 4.81 6.68 L -11.00 6.68 L -18.92 2.58 L -24.97 6.42 L -24.97 2.70 L -19.42 -0.62 L -24.97 -0.62 L -24.97 -4.02 L -10.07 -4.02 L -4.31 -1.25 C -2.78 -3.66 0.23 -3.32 0.23 -3.32 C 5.20 -3.21 4.81 1.60 4.81 1.60 Z M 4.81 1.60 " />
+    </svg>
+  );
 }
 
 export default function LoadingScreen() {
   const [visible, setVisible] = useState(true);
   const [fadeOut, setFadeOut] = useState(false);
   const [progress, setProgress] = useState(0);
-  const [noise, setNoise] = useState<string[]>(() => BRAND.split(""));
   const startRef = useRef<number | null>(null);
 
   useEffect(() => {
@@ -25,7 +35,6 @@ export default function LoadingScreen() {
     }
 
     let animId = 0;
-    let lastScramble = 0;
     const timers: ReturnType<typeof setTimeout>[] = [];
 
     const tick = (ts: number) => {
@@ -33,12 +42,6 @@ export default function LoadingScreen() {
       const t = Math.min(1, (ts - startRef.current) / DURATION);
       const eased = 1 - Math.pow(1 - t, 3);
       setProgress(Math.round(eased * 100));
-
-      // 未確定の文字をゆっくり入れ替える
-      if (ts - lastScramble > 70) {
-        lastScramble = ts;
-        setNoise(BRAND.split("").map((ch) => (ch === " " ? " " : randomChar())));
-      }
 
       if (t < 1) {
         animId = requestAnimationFrame(tick);
@@ -62,8 +65,6 @@ export default function LoadingScreen() {
 
   if (!visible) return null;
 
-  const revealed = Math.floor((progress / 100) * BRAND.length);
-
   return (
     <div
       aria-hidden="true"
@@ -86,20 +87,15 @@ export default function LoadingScreen() {
         }}
       />
 
-      <div className="relative flex flex-col items-center gap-6">
-        <p className="font-heading text-[clamp(1.2rem,6vw,3rem)] tracking-[0.3em] uppercase">
-          {BRAND.split("").map((ch, i) => (
-            <span
-              key={i}
-              style={{
-                color: i < revealed ? "#ffffff" : "rgba(255,255,255,0.22)",
-                transition: "color 0.3s ease",
-              }}
-            >
-              {i < revealed ? ch : noise[i]}
-            </span>
-          ))}
-        </p>
+      <div className="relative flex flex-col items-center gap-8">
+        {/* ロゴ：薄いロゴの上に、白いロゴが左から現れる */}
+        <div className="relative w-[clamp(140px,32vw,260px)]">
+          <Logo className="block w-full h-auto text-white/15" />
+          <Logo
+            className="absolute inset-0 block w-full h-auto text-white"
+            style={{ clipPath: `inset(0 ${100 - progress}% 0 0)` }}
+          />
+        </div>
 
         <div className="w-[min(240px,60vw)] h-px bg-white/10 overflow-hidden">
           <div className="h-full bg-white/70" style={{ width: `${progress}%` }} />
