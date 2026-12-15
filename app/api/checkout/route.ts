@@ -21,6 +21,13 @@ export async function POST(req: NextRequest) {
     if (slug) {
       const { getProduct } = await import("@/lib/products");
       const productData = getProduct(slug);
+      // 販売期間外の注文は受け付けない
+      if (productData?.saleWindowStart && productData?.saleWindowEnd) {
+        const now = Date.now();
+        if (now < new Date(productData.saleWindowStart).getTime() || now >= new Date(productData.saleWindowEnd).getTime()) {
+          return NextResponse.json({ error: "販売期間外です。" }, { status: 403 });
+        }
+      }
       if (productData?.colors && !color) {
         return NextResponse.json({ error: "カラーを選択してください。" }, { status: 400 });
       }
