@@ -82,7 +82,7 @@ export default async function ProductPage({
               ¥{product.price.toLocaleString()}
             </p>
             <p className="font-body font-light text-[8px] tracking-[0.45em] text-white/25 uppercase">
-              Made to order
+              {product.statusLabel ?? "Made to order"}
             </p>
           </div>
           <div className="flex flex-col gap-6">
@@ -148,7 +148,7 @@ export default async function ProductPage({
               ¥{product.price.toLocaleString()}
             </p>
             <p className="font-body font-light text-[8px] tracking-[0.45em] text-white/25 uppercase">
-              Made to order
+              {product.statusLabel ?? "Made to order"}
             </p>
           </div>
 
