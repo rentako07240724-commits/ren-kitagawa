@@ -20,6 +20,7 @@ export type Product = {
   saleWindowEnd?: string;   // ISO UTC — この日時以降は注文不可
   stock?: number;           // 在庫数（省略時は無制限）
   statusLabel?: string;     // 価格の下のラベル（省略時は "Made to order"）
+  colors?: { name: string; stock: number }[]; // カラー展開（カラーごとの在庫数）
 };
 
 export const products: Product[] = [
@@ -83,33 +84,19 @@ export const products: Product[] = [
     ],
   },
   {
-    slug: "shy-hoodie-muffler-black",
-    name: "Shy Hoodie Muffler Black",
+    slug: "shy-hoodie-muffler",
+    name: "Shy Hoodie Muffler",
     price: 8500,
-    priceId: "shy-hoodie-muffler-black",
-    stock: 3,
+    priceId: "shy-hoodie-muffler",
     statusLabel: "In stock",
-    descriptionJa:
-      "SHY HOODIEと同じ世界観から生まれた、全長265cmのロングマフラー。首元から口元までをすっぽりと覆うことができ、自分だけの時間へと静かに入り込むための一枚。",
-    descriptionEn:
-      "A long muffler measuring 265cm, born from the same world as the SHY HOODIE. Long enough to wrap from the neck up to the mouth — a piece for quietly stepping into one's own space.",
-    sizes: ["ONE SIZE"],
-    sizeGuide: [
-      { label: "全長", labelEn: "Length", value: "265cm" },
+    colors: [
+      { name: "BLACK", stock: 3 },
+      { name: "GRAY",  stock: 4 },
     ],
-    orderNote: "在庫商品のため、ご注文の翌日に発送いたします。",
-  },
-  {
-    slug: "shy-hoodie-muffler-gray",
-    name: "Shy Hoodie Muffler Gray",
-    price: 8500,
-    priceId: "shy-hoodie-muffler-gray",
-    stock: 4,
-    statusLabel: "In stock",
     descriptionJa:
-      "SHY HOODIEと同じ世界観から生まれた、全長265cmのロングマフラー。首元から口元までをすっぽりと覆うことができ、自分だけの時間へと静かに入り込むための一枚。",
+      "SHY HOODIEのデザインを新たな視点から再構築したマフラー。フードの要素を取り入れながら、独自の構造とシルエットによって新たなフォルムを形成。ボタンの留め方や結び方によってシルエットに変化が生まれ、ひとつのアイテムで異なる表情を楽しめるデザイン。既存のカテゴリーにとらわれず、機能と造形の関係性を追求したプロダクト。",
     descriptionEn:
-      "A long muffler measuring 265cm, born from the same world as the SHY HOODIE. Long enough to wrap from the neck up to the mouth — a piece for quietly stepping into one's own space.",
+      "A muffler that reconstructs the SHY HOODIE design from a new perspective. Drawing on elements of the hood, its own structure and silhouette shape an entirely new form. The silhouette shifts with how it is buttoned or tied, allowing a single piece to take on different expressions. Free from existing categories, a product that explores the relationship between function and form.",
     sizes: ["ONE SIZE"],
     sizeGuide: [
       { label: "全長", labelEn: "Length", value: "265cm" },
