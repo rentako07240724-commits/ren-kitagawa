@@ -19,6 +19,7 @@ export type Product = {
   saleWindowStart?: string; // ISO UTC — この日時から注文可能
   saleWindowEnd?: string;   // ISO UTC — この日時以降は注文不可
   stock?: number;           // 在庫数（省略時は無制限）
+  statusLabel?: string;     // 価格の下のラベル（省略時は "Made to order"）
 };
 
 export const products: Product[] = [
@@ -80,6 +81,40 @@ export const products: Product[] = [
       { label: "肩幅",  labelEn: "Shoulder Width",  value: "46cm" },
       { label: "袖丈",  labelEn: "Sleeve Length",   value: "63cm" },
     ],
+  },
+  {
+    slug: "shy-hoodie-muffler-black",
+    name: "Shy Hoodie Muffler Black",
+    price: 8500,
+    priceId: "shy-hoodie-muffler-black",
+    stock: 3,
+    statusLabel: "In stock",
+    descriptionJa:
+      "SHY HOODIEと同じ世界観から生まれた、全長265cmのロングマフラー。首元から口元までをすっぽりと覆うことができ、自分だけの時間へと静かに入り込むための一枚。",
+    descriptionEn:
+      "A long muffler measuring 265cm, born from the same world as the SHY HOODIE. Long enough to wrap from the neck up to the mouth — a piece for quietly stepping into one's own space.",
+    sizes: ["ONE SIZE"],
+    sizeGuide: [
+      { label: "全長", labelEn: "Length", value: "265cm" },
+    ],
+    orderNote: "在庫商品のため、ご注文の翌日に発送いたします。",
+  },
+  {
+    slug: "shy-hoodie-muffler-gray",
+    name: "Shy Hoodie Muffler Gray",
+    price: 8500,
+    priceId: "shy-hoodie-muffler-gray",
+    stock: 4,
+    statusLabel: "In stock",
+    descriptionJa:
+      "SHY HOODIEと同じ世界観から生まれた、全長265cmのロングマフラー。首元から口元までをすっぽりと覆うことができ、自分だけの時間へと静かに入り込むための一枚。",
+    descriptionEn:
+      "A long muffler measuring 265cm, born from the same world as the SHY HOODIE. Long enough to wrap from the neck up to the mouth — a piece for quietly stepping into one's own space.",
+    sizes: ["ONE SIZE"],
+    sizeGuide: [
+      { label: "全長", labelEn: "Length", value: "265cm" },
+    ],
+    orderNote: "在庫商品のため、ご注文の翌日に発送いたします。",
   },
   {
     slug: "grey-coated-frame-denim",
