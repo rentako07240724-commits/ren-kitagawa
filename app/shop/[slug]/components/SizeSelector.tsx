@@ -15,9 +15,10 @@ type Props = {
   stock?: number;
   slug?: string;
   colors?: { name: string; stock: number }[];
+  preSaleNote?: string;
 };
 
-export default function SizeSelector({ priceId, sizes, orderNote, productName, productPrice, saleWindowStart, saleWindowEnd, stock, slug, colors }: Props) {
+export default function SizeSelector({ priceId, sizes, orderNote, productName, productPrice, saleWindowStart, saleWindowEnd, stock, slug, colors, preSaleNote }: Props) {
   const isOneSize = sizes.length === 1 && sizes[0] === "ONE SIZE";
   const hasColors = !!colors && colors.length > 0;
   const tracksStock = stock !== undefined || hasColors;
@@ -226,7 +227,7 @@ export default function SizeSelector({ priceId, sizes, orderNote, productName, p
 
       {showPreSaleNote && (
         <p className="font-body font-light text-[8px] tracking-[0.4em] text-white/40 uppercase text-center -mt-3">
-          12.7–12.13 — ONE WEEK ONLY
+          {preSaleNote ?? "12.7–12.13 — ONE WEEK ONLY"}
         </p>
       )}
 
