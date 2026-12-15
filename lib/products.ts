@@ -26,6 +26,29 @@ export type Product = {
 
 export const products: Product[] = [
   {
+    slug: "shy-hoodie-muffler",
+    name: "Shy Hoodie Muffler",
+    price: 8500,
+    priceId: "shy-hoodie-muffler",
+    statusLabel: "In stock",
+    saleWindowStart: "2026-12-16T12:00:00Z", // 12/16 21:00 JST から販売開始
+    saleWindowEnd:   "2099-12-31T15:00:00Z", // 終了日なし
+    preSaleNote: "12.16 21:00 — ON SALE",
+    colors: [
+      { name: "BLACK", stock: 3 },
+      { name: "GRAY",  stock: 4 },
+    ],
+    descriptionJa:
+      "SHY HOODIEのデザインを新たな視点から再構築したマフラー。フードの要素を取り入れながら、独自の構造とシルエットによって新たなフォルムを形成。ボタンの留め方や結び方によってシルエットに変化が生まれ、ひとつのアイテムで異なる表情を楽しめるデザイン。既存のカテゴリーにとらわれず、機能と造形の関係性を追求したプロダクト。",
+    descriptionEn:
+      "A muffler that reconstructs the SHY HOODIE design from a new perspective. Drawing on elements of the hood, its own structure and silhouette shape an entirely new form. The silhouette shifts with how it is buttoned or tied, allowing a single piece to take on different expressions. Free from existing categories, a product that explores the relationship between function and form.",
+    sizes: ["ONE SIZE"],
+    sizeGuide: [
+      { label: "全長", labelEn: "Length", value: "265cm" },
+    ],
+    orderNote: "在庫商品のため、ご注文の翌日に発送いたします。",
+  },
+  {
     slug: "coated-frame-jeans",
     name: "Coated Frame Jeans",
     price: 30000,
@@ -83,29 +106,6 @@ export const products: Product[] = [
       { label: "肩幅",  labelEn: "Shoulder Width",  value: "46cm" },
       { label: "袖丈",  labelEn: "Sleeve Length",   value: "63cm" },
     ],
-  },
-  {
-    slug: "shy-hoodie-muffler",
-    name: "Shy Hoodie Muffler",
-    price: 8500,
-    priceId: "shy-hoodie-muffler",
-    statusLabel: "In stock",
-    saleWindowStart: "2026-12-16T12:00:00Z", // 12/16 21:00 JST から販売開始
-    saleWindowEnd:   "2099-12-31T15:00:00Z", // 終了日なし
-    preSaleNote: "12.16 21:00 — ON SALE",
-    colors: [
-      { name: "BLACK", stock: 3 },
-      { name: "GRAY",  stock: 4 },
-    ],
-    descriptionJa:
-      "SHY HOODIEのデザインを新たな視点から再構築したマフラー。フードの要素を取り入れながら、独自の構造とシルエットによって新たなフォルムを形成。ボタンの留め方や結び方によってシルエットに変化が生まれ、ひとつのアイテムで異なる表情を楽しめるデザイン。既存のカテゴリーにとらわれず、機能と造形の関係性を追求したプロダクト。",
-    descriptionEn:
-      "A muffler that reconstructs the SHY HOODIE design from a new perspective. Drawing on elements of the hood, its own structure and silhouette shape an entirely new form. The silhouette shifts with how it is buttoned or tied, allowing a single piece to take on different expressions. Free from existing categories, a product that explores the relationship between function and form.",
-    sizes: ["ONE SIZE"],
-    sizeGuide: [
-      { label: "全長", labelEn: "Length", value: "265cm" },
-    ],
-    orderNote: "在庫商品のため、ご注文の翌日に発送いたします。",
   },
   {
     slug: "grey-coated-frame-denim",
