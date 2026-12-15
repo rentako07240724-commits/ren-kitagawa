@@ -91,7 +91,7 @@ export default function ShopPage() {
                   </p>
                 </div>
                 <p className="font-body font-light text-[8px] tracking-[0.4em] text-white/25 uppercase">
-                  Made to order
+                  {product.statusLabel ?? "Made to order"}
                 </p>
                 <p className="font-body font-light text-[8px] tracking-[0.35em] text-white/20 uppercase group-hover:text-white/50 transition-colors duration-300">
                   View →
