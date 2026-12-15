@@ -19,19 +19,30 @@ export async function GET(
   }
 
   try {
-    // この商品の成功した決済数を取得
-    const url = new URL("https://api.stripe.com/v1/checkout/sessions");
-    url.searchParams.set("limit", "10");
-    url.searchParams.set("status", "complete");
+    // この商品の成功した決済数を数える（全件をページ送りで確認）
+    const target = product.name.toLowerCase();
+    let sold = 0;
+    let startingAfter: string | undefined;
+    for (let page = 0; page < 20; page++) {
+      const url = new URL("https://api.stripe.com/v1/checkout/sessions");
+      url.searchParams.set("limit", "100");
+      url.searchParams.set("status", "complete");
+      if (startingAfter) url.searchParams.set("starting_after", startingAfter);
 
-    const res = await fetch(url.toString(), {
-      headers: { "Authorization": `Bearer ${key}` },
-    });
-    const data = await res.json() as { data: Array<{ metadata?: Record<string, string> }> };
+      const res = await fetch(url.toString(), {
+        headers: { "Authorization": `Bearer ${key}` },
+        cache: "no-store",
+      });
+      const data = await res.json() as { data?: Array<{ id: string; metadata?: Record<string, string> }>; has_more?: boolean };
+      const sessions = data.data ?? [];
 
-    const sold = (data.data ?? []).filter(
-      (session) => session.metadata?.["商品名"]?.toLowerCase().includes(product.name.toLowerCase())
-    ).length;
+      sold += sessions.filter(
+        (session) => session.metadata?.["商品名"]?.trim().toLowerCase() === target
+      ).length;
+
+      if (!data.has_more || sessions.length === 0) break;
+      startingAfter = sessions[sessions.length - 1].id;
+    }
 
     const soldOut = sold >= (product.stock ?? 1);
     return NextResponse.json({ soldOut, sold, stock: product.stock });
