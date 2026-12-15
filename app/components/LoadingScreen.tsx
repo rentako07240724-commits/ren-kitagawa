@@ -88,7 +88,7 @@ export default function LoadingScreen() {
       />
 
       <div className="relative flex flex-col items-center gap-8">
-        {/* ロゴ：薄いロゴの上に、白いロゴが左から現れる */}
+        {/* ロゴ：薄いロゴの上に、白いロゴが左から現れる（控えめなサイズ） */}
         <div className="relative w-[clamp(84px,18vw,140px)]">
           <Logo className="block w-full h-auto text-white/10" />
           <Logo
