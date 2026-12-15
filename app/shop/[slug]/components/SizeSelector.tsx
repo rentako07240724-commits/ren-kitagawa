@@ -14,10 +14,13 @@ type Props = {
   saleWindowEnd?: string;
   stock?: number;
   slug?: string;
+  colors?: { name: string; stock: number }[];
 };
 
-export default function SizeSelector({ priceId, sizes, orderNote, productName, productPrice, saleWindowStart, saleWindowEnd, stock, slug }: Props) {
+export default function SizeSelector({ priceId, sizes, orderNote, productName, productPrice, saleWindowStart, saleWindowEnd, stock, slug, colors }: Props) {
   const isOneSize = sizes.length === 1 && sizes[0] === "ONE SIZE";
+  const hasColors = !!colors && colors.length > 0;
+  const tracksStock = stock !== undefined || hasColors;
 
   // ONE SIZE は自動選択
   const [selectedSize, setSelectedSize] = useState<string | null>(
@@ -27,6 +30,8 @@ export default function SizeSelector({ priceId, sizes, orderNote, productName, p
   const [now, setNow] = useState<Date | null>(null);
   const [soldOut, setSoldOut] = useState(false);
   const [stockChecked, setStockChecked] = useState(false);
+  const [selectedColor, setSelectedColor] = useState<string | null>(null);
+  const [soldOutColors, setSoldOutColors] = useState<string[]>([]);
 
   useEffect(() => {
     setNow(new Date());
@@ -34,18 +39,21 @@ export default function SizeSelector({ priceId, sizes, orderNote, productName, p
 
   // 在庫チェック（stock フィールドがある商品のみ）
   useEffect(() => {
-    if (stock === undefined || !slug) {
+    if (!tracksStock || !slug) {
       setStockChecked(true);
       return;
     }
     fetch(`/api/stock/${slug}`)
       .then((r) => r.json())
-      .then((d: { soldOut: boolean }) => {
+      .then((d: { soldOut: boolean; colors?: Record<string, { soldOut: boolean }> }) => {
         setSoldOut(d.soldOut);
+        if (d.colors) {
+          setSoldOutColors(Object.entries(d.colors).filter(([, c]) => c.soldOut).map(([name]) => name));
+        }
         setStockChecked(true);
       })
       .catch(() => setStockChecked(true));
-  }, [stock, slug]);
+  }, [tracksStock, slug]);
 
   // 販売ウィンドウチェック
   let orderAllowed = true;
@@ -63,16 +71,24 @@ export default function SizeSelector({ priceId, sizes, orderNote, productName, p
 
   const handleOrder = async () => {
     if (!selectedSize) return;
+    if (hasColors && !selectedColor) return;
     setLoading(true);
     try {
       const res = await fetch("/api/checkout", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ priceId, size: selectedSize, product: productName, amount: productPrice, slug }),
+        body: JSON.stringify({ priceId, size: selectedSize, product: productName, amount: productPrice, slug, color: selectedColor ?? undefined }),
       });
       const { url, error } = await res.json();
       if (error === "SOLD_OUT") {
-        setSoldOut(true);
+        if (hasColors && selectedColor) {
+          const next = [...soldOutColors, selectedColor];
+          setSoldOutColors(next);
+          setSelectedColor(null);
+          if (colors!.every((c) => next.includes(c.name))) setSoldOut(true);
+        } else {
+          setSoldOut(true);
+        }
         setLoading(false);
         return;
       }
@@ -86,7 +102,7 @@ export default function SizeSelector({ priceId, sizes, orderNote, productName, p
   };
 
   // SOLD OUT 表示
-  if (stock !== undefined && (!stockChecked || soldOut)) {
+  if (tracksStock && (!stockChecked || soldOut)) {
     if (!stockChecked) {
       return (
         <div className="flex flex-col gap-7">
@@ -114,6 +130,46 @@ export default function SizeSelector({ priceId, sizes, orderNote, productName, p
 
   return (
     <div className="flex flex-col gap-7">
+
+      {/* Color */}
+      {hasColors && (
+        <div>
+          <p className="font-body font-light text-[8px] tracking-[0.45em] text-white/30 uppercase mb-4">
+            Color
+          </p>
+          <div className="flex flex-wrap gap-3">
+            {colors!.map((c) => {
+              const out = soldOutColors.includes(c.name);
+              return (
+                <button
+                  key={c.name}
+                  onClick={() => !out && setSelectedColor(c.name)}
+                  disabled={out}
+                  className={`font-body font-light text-[9px] tracking-[0.2em] uppercase border-[0.5px] px-5 h-10 transition-colors duration-200 ${
+                    out
+                      ? "border-white/15 text-white/25 line-through cursor-not-allowed"
+                      : selectedColor === c.name
+                        ? "border-white bg-white text-black"
+                        : "border-white/30 text-white/50 hover:border-white hover:text-white"
+                  }`}
+                >
+                  {c.name}
+                </button>
+              );
+            })}
+          </div>
+          {soldOutColors.length > 0 && (
+            <p className="font-body font-light text-[8px] tracking-[0.3em] text-white/30 uppercase mt-3">
+              {soldOutColors.join(" / ")} — Sold out
+            </p>
+          )}
+          {!selectedColor && soldOutColors.length === 0 && (
+            <p className="font-body font-light text-[8px] tracking-[0.3em] text-white/20 uppercase mt-3">
+              Please select a color
+            </p>
+          )}
+        </div>
+      )}
 
       {/* Size label */}
       <div>
@@ -162,7 +218,7 @@ export default function SizeSelector({ priceId, sizes, orderNote, productName, p
       {/* ORDER — full width */}
       <button
         onClick={handleOrder}
-        disabled={!selectedSize || loading || !orderAllowed}
+        disabled={!selectedSize || (hasColors && !selectedColor) || loading || !orderAllowed}
         className="w-full font-body font-light text-[8px] tracking-[0.5em] text-white uppercase bg-black border-[0.5px] border-white py-4 hover:bg-white hover:text-black transition-colors duration-300 disabled:opacity-25 disabled:cursor-not-allowed"
       >
         {loading ? "..." : "ORDER"}
