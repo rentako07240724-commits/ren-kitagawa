@@ -90,22 +90,18 @@ export default function Home() {
         {/* ── 1. Hero ──────────────────────────────────── */}
         {/* スマホ: 全画面 / PC: 左画像 + 右テキスト */}
         <section className="mb-[80px] md:mb-[100px]">
+          <h1 className="sr-only">REN KITAGAWA</h1>
 
           {/* スマホのみ */}
           <div className="relative h-screen md:hidden">
             <Image
               src="/images/hero.jpg"
-              alt="REN KITAGAWA SS2026"
+              alt="REN KITAGAWA — Shy Hoodie Muffler"
               fill
               className="object-cover object-center"
               quality={100}
               priority
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-black via-black/10 to-transparent" />
-            <div className="absolute bottom-10 left-6 z-10">
-              <p className="font-body font-light text-[8px] tracking-[0.5em] text-white/35 uppercase mb-3">SS 2026</p>
-              <h1 className="font-heading leading-[0.85] uppercase text-2xl">REN KITAGAWA</h1>
-            </div>
           </div>
 
           {/* PC: 2カラム */}
@@ -114,7 +110,7 @@ export default function Home() {
             <div className="relative">
               <Image
                 src="/images/hero.jpg"
-                alt="REN KITAGAWA SS2026"
+                alt="REN KITAGAWA — Shy Hoodie Muffler"
                 fill
                 className="object-cover object-center"
                 quality={100}
@@ -123,8 +119,6 @@ export default function Home() {
             </div>
             {/* 右: テキスト */}
             <div className="flex flex-col justify-end px-16 pb-16 bg-black">
-              <p className="font-body font-light text-[8px] tracking-[0.5em] text-white/35 uppercase mb-4">SS 2026</p>
-              <h1 className="font-heading leading-[0.85] uppercase text-5xl mb-8">REN KITAGAWA</h1>
               <p className="font-body font-light text-[10px] tracking-[0.3em] text-white/40 uppercase leading-[2.6]">
                 Clothing built from silence.<br />
                 Tension held in fabric.<br />
