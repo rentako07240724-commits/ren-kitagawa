@@ -11,7 +11,7 @@ export async function POST(req: NextRequest) {
   }
 
   try {
-    const { priceId, size, product, amount, slug } = await req.json();
+    const { priceId, size, product, amount, slug, color } = await req.json();
 
     const proto = req.headers.get("x-forwarded-proto") ?? "https";
     const host  = req.headers.get("host") ?? "ren-kitagawa.vercel.app";
@@ -21,11 +21,15 @@ export async function POST(req: NextRequest) {
     if (slug) {
       const { getProduct } = await import("@/lib/products");
       const productData = getProduct(slug);
-      if (productData?.stock !== undefined) {
+      if (productData?.colors && !color) {
+        return NextResponse.json({ error: "カラーを選択してください。" }, { status: 400 });
+      }
+      if (productData && (productData.stock !== undefined || productData.colors)) {
         const stockUrl = new URL("/api/stock/" + slug, `${proto}://${host}`);
         const stockRes = await fetch(stockUrl.toString());
-        const stockData = await stockRes.json() as { soldOut: boolean };
-        if (stockData.soldOut) {
+        const stockData = await stockRes.json() as { soldOut: boolean; colors?: Record<string, { soldOut: boolean }> };
+        const colorSoldOut = color && stockData.colors ? stockData.colors[color]?.soldOut === true : false;
+        if (stockData.soldOut || colorSoldOut) {
           return NextResponse.json({ error: "SOLD_OUT" }, { status: 409 });
         }
       }
@@ -50,7 +54,8 @@ export async function POST(req: NextRequest) {
     params.append("payment_method_options[customer_balance][bank_transfer][type]", "jp_bank_transfer");
     if (customerId) params.append("customer", customerId);
     // 商品名にサイズを含めてCheckout画面に表示
-    const lineItemName = product && size ? `${product} (サイズ: ${size})` : (product ?? "REN KITAGAWA");
+    const productLabel = product && color ? `${product} / ${color}` : product;
+    const lineItemName = productLabel && size ? `${productLabel} (サイズ: ${size})` : (productLabel ?? "REN KITAGAWA");
     if (amount) {
       params.append("line_items[0][price_data][currency]", "jpy");
       params.append("line_items[0][price_data][product_data][name]", lineItemName);
@@ -71,8 +76,11 @@ export async function POST(req: NextRequest) {
     if (product) {
       params.append("metadata[商品名]", product);
     }
+    if (color) {
+      params.append("metadata[カラー]", color);
+    }
     // PaymentIntent にも同じメタデータを付与（取引一覧・明細に反映）
-    const description = product && size ? `${product} (サイズ: ${size})` : (product ?? undefined);
+    const description = productLabel && size ? `${productLabel} (サイズ: ${size})` : (productLabel ?? undefined);
     if (description) {
       params.append("payment_intent_data[description]", description);
     }
@@ -81,6 +89,9 @@ export async function POST(req: NextRequest) {
     }
     if (product) {
       params.append("payment_intent_data[metadata][商品名]", product);
+    }
+    if (color) {
+      params.append("payment_intent_data[metadata][カラー]", color);
     }
 
     const stripeRes = await fetch("https://api.stripe.com/v1/checkout/sessions", {
