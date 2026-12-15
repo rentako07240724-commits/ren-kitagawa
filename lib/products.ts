@@ -21,6 +21,7 @@ export type Product = {
   stock?: number;           // 在庫数（省略時は無制限）
   statusLabel?: string;     // 価格の下のラベル（省略時は "Made to order"）
   colors?: { name: string; stock: number }[]; // カラー展開（カラーごとの在庫数）
+  preSaleNote?: string;     // 販売開始前にORDERボタンの下に出す文言
 };
 
 export const products: Product[] = [
@@ -89,6 +90,9 @@ export const products: Product[] = [
     price: 8500,
     priceId: "shy-hoodie-muffler",
     statusLabel: "In stock",
+    saleWindowStart: "2026-12-16T12:00:00Z", // 12/16 21:00 JST から販売開始
+    saleWindowEnd:   "2099-12-31T15:00:00Z", // 終了日なし
+    preSaleNote: "12.16 21:00 — ON SALE",
     colors: [
       { name: "BLACK", stock: 3 },
       { name: "GRAY",  stock: 4 },
