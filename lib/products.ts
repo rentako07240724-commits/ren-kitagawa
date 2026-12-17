@@ -35,8 +35,8 @@ export const products: Product[] = [
     saleWindowEnd:   "2099-12-31T15:00:00Z", // 終了日なし
     preSaleNote: "12.16 21:00 — ON SALE",
     colors: [
-      { name: "BLACK", stock: 3 },
-      { name: "GRAY",  stock: 4 },
+      { name: "BLACK", stock: 2 }, // 3点 − スペイン注文(Stripe支払いリンク)1点
+      { name: "GRAY",  stock: 3 }, // 4点 − スペイン注文(Stripe支払いリンク)1点
     ],
     descriptionJa:
       "SHY HOODIEのデザインを新たな視点から再構築したマフラー。フードの要素を取り入れながら、独自の構造とシルエットによって新たなフォルムを形成。ボタンの留め方や結び方によってシルエットに変化が生まれ、ひとつのアイテムで異なる表情を楽しめるデザイン。既存のカテゴリーにとらわれず、機能と造形の関係性を追求したプロダクト。",
